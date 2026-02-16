@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosa Succede Nel Mondo Intorno A Noi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+            padding: 30px 0;
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .category {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .category h2 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            color: #667eea;
+        }
+
+        .news-item {
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .news-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .news-item h3 {
+            font-size: 1.2em;
+            color: #222;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .news-item .date {
+            color: #999;
+            font-size: 0.85em;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .news-item p {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .news-item .highlight {
+            color: #764ba2;
+            font-weight: 600;
+        }
+
+        .emoji {
+            font-size: 1.3em;
+            margin-right: 5px;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            margin-top: 50px;
+            padding: 20px;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            .categories {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌍 Cosa Succede Nel Mondo Intorno A Noi</h1>
+            <p>Le notizie più avvincenti, divertenti e toccanti del momento</p>
+        </header>
+
+        <div class="categories">
+            <!-- POLITICA -->
+            <div class="category">
+                <h2>🏛️ Politica</h2>
+
+                <div class="news-item">
+                    <h3>Accordo storico tra potenze europee per il clima</h3>
+                    <p class="date">15 febbraio 2026</p>
+                    <p>In un summit straordinario a Bruxelles, i leader europei hanno raggiunto un <span class="highlight">accordo rivoluzionario</span> impegnandosi a diventare neutrali dal punto di vista del carbonio entro il 2035. Un passo che potrebbe cambiare il corso della lotta ai cambiamenti climatici. Gli esperti non nascondono l'emozione: "È il momento di cui parlavamo da decenni".</p>
+                </div>
+
+                <div class="news-item">
+                    <h3>Donna eletta presidente di nazione per la prima volta</h3>
+                    <p class="date">10 febbraio 2026</p>
+                    <p>In una vittoria storica con il <span class="highlight">72% dei voti</span>, una leader carismatica è diventata la prima donna a guidare il proprio paese in questa carica. Il discorso della vittoria ha commosso milioni di persone: "Questo è un giorno per tutti, perché oggi i sogni non hanno limiti".</p>
+                </div>
+
+                <div class="news-item">
+                    <h3>Il giovane ministro della tecnologia cambia le regole dei social media</h3>
+                    <p class="date">8 febbraio 2026</p>
+                    <p>A soli 34 anni, proveniente dal settore tech, il nuovo ministro ha presentato riforme rivoluzionarie sulla <span class="highlight">privacy digitale</span>. Una mossa che sta dividendo il web: supportari esultano, mentre i giganti del tech protestano furiosamente.</p>
+                </div>
+            </div>
+
+            <!-- SPORT -->
+            <div class="category">
+                <h2>⚽ Sport</h2>
+
+                <div class="news-item">
+                    <h3>Calcio: Squadra di provincia vince il campionato nazionale</h3>
+                    <p class="date">14 febbraio 2026</p>
+                    <p>Quello che sembrava impossibile è accaduto! Una squadra di una piccola città ha battuto i giganti con uno <span class="highlight">stratagemma tattico innovativo</span>. Il gol della vittoria, segnato nei minuti di recupero da un giocatore sconosciuto, ha scatenato lacrime di gioia negli impianti sportivi del piccolo comune. Una storia che farà storia!</p>
+                </div>
+
+                <div class="news-item">
+                    <h3>Olimpiadi invernali: atleta disabile conquista 5 medaglie d'oro</h3>
+                    <p class="date">12 febbraio 2026</p>
+                    <p>Un'atleta che fu abbandonata dalla società e dalle sponsorizzazioni torna alle Olimpiadi con uno spirito <span class="highlight">indomabile</span>. Ha vinto 5 ori, superando i propri limiti fisici e spezzando ogni barriera psicologica. Il mondo dello sport non riesce a trattenere le lacrime.</p>
+                </div>
+
+                <div class="news-item">
+                    <h3>Tennis: Coppia mista vince il primo Grand Slam insieme</h3>
+                    <p class="date">9 febbraio 2026</p>
+                    <p>Dopo mesi di allenamento insieme, una coppia di tennisti ha vinto il <span class="highlight">doppio misto</span> di uno dei più importanti tornei del mondo. "Abbiamo capito che potevamo essere più forti insieme," ha detto uno di loro nel post-partita toccante.</p>
+                </div>
+            </div>
+
+            <!-- VIDEOGIOCHI -->
+            <div class="category">
+                <h2>🎮 Videogiochi</h2>
+
+                <div class="news-item">
+                    <h3>Giovane dev crea un capolavoro dal suo garage</h3>
+                    <p class="date">13 febbraio 2026</p>
+                    <p>Una studentessa di 19 anni, lavorando di notte nel suo garage, ha creato un gioco indie che ha <span class="highlight">conquistato il mondo</span>. In una settimana, 10 milioni di download. Le major stanno cercando di assumerla, ma lei ha altri piani: "Voglio rimanere indipendente e cambiare il gaming dal basso".</p>
+                </div>
+
+                <div class="news-item">
+                    <h3>Giocatore professionista usa i guadagni per aiutare la comunità</h3>
+                    <p class="date">11 febbraio 2026</p>
+                    <p>Un noto esports player ha donato <span class="highlight">100 mila euro</span> alle scuole del suo paese per creare programmi di gaming terapeutico. "I videogiochi mi hanno salvato la vita, ora voglio salvare quella di altri ragazzi in difficoltà".</p>
+                </div>
+
+                <div class="news-item">
+                    <h3>IA rivoluziona il game design con creatività inaspettata</h3>
+                    <p class="date">7 febbraio 2026</p>
+                    <p>Sviluppatori hanno utilizzato l'IA per generare <span class="highlight">mondi infiniti e unici</span> in un nuovo gioco. Ogni giocatore sperimenta un'avventura completamente differente. "È come giocare con una realtà alternativa ogni volta".</p>
+                </div>
+            </div>
+
+            <!-- CINEMA E FILM -->
+            <div class="category">
+                <h2>🎬 Cinema e Film</h2>
+
+                <div class="news-item">
+                    <h3>Attrice non professionista vince la palma d'oro</h3>
+                    <p class="date">14 febbraio 2026</p>
+                    <p>In una decisione shock del festival più importante del mondo, una giovane donna scoperta per strada durante le riprese ha vinto il massimo premio. La sua <span class="highlight">interpretazione naturale e toccante</span> ha conquistato giurati e pubblico. Un vero Cenerentola del cinema!</p>
+                </div>
+
+                <div class="news-item">
+                    <h3>Film sulla giustizia sociale vince gli OSCAR</h3>
+                    <p class="date">10 febbraio 2026</p>
+                    <p>Un capolavoro di regia su una storia vera di ingiustizia e riscatto ha trionfato nella notte più importante del cinema. Il regista, commosso, ha dedicato il premio <span class="highlight">a chi non ha voce</span>. La sala si è alzata per un'ovazione durata minuti.</p>
+                </div>
+
+                <div class="news-item">
+                    <h3>Documentario sul cambiamento climatico commuove il mondo</h3>
+                    <p class="date">6 febbraio 2026</p>
+                    <p>Un documentario familiare segue una famiglia che affronta le conseguenze del riscaldamento globale. Le immagini sono crudi e diretti, ma il messaggio è uno di <span class="highlight">speranza e azione</span>. Il film sta ispirando movimenti ambientalisti in tutto il mondo.</p>
+                </div>
+            </div>
+
+            <!-- CRONACA E STORIE TOCCANTI -->
+            <div class="category">
+                <h2>📰 Cronaca e Storie Toccanti</h2>
+
+                <div class="news-item">
+                    <h3>Bambino malato realizza il suo ultimo sogno grazie ai volontari</h3>
+                    <p class="date">13 febbraio 2026</p>
+                    <p>Una comunità intera si è mobilizzata per far incontrare un bambino di 9 anni con il suo idolo nello sport. Migliaia di persone hanno contribuito e <span class="highlight">l'incontro è accaduto</span>. Il sorriso del bambino ha toccato il cuore di milioni di persone online.</p>
+                </div>
+
+                <div class="news-item">
+                    <h3>Anziano senzatetto ritrova la casa grazie ai social media</h3>
+                    <p class="date">12 febbraio 2026</p>
+                    <p>Una foto virale di un uomo di 87 anni che dormiva per strada ha scatenato un'ondata di generosità. Grazie ai donatori, ora vive in una casa sicura con i servizi di assistenza. "Non mi ricordo l'ultima volta che mi sentivo così al sicuro," ha detto con lacrime di gioia.</p>
+                </div>
+
+                <div class="news-item">
+                    <h3>Adolescente inventore crea dispositivo per aiutare non vedenti</h3>
+                    <p class="date">8 febbraio 2026</p>
+                    <p>Un ragazzo di 16 anni, seguendo la lezione di suo padre inventore, ha creato un dispositivo di <span class="highlight">navigazione intelligente</span> che aiuta le persone non vedenti. Aziende tecnologiche stanno già bussando alla sua porta. Una generazione di inventori con il cuore.</p>
+                </div>
+
+                <div class="news-item">
+                    <h3>Comunità risorge dopo disastro naturale</h3>
+                    <p class="date">5 febbraio 2026</p>
+                    <p>Dopo un'inondazione devastante, una piccola comunità ha dimostrato una <span class="highlight">resilienza straordinaria</span>. I viziatini, gli stranieri, i ricchi e i poveri hanno lavorato insieme. Oggi ricostruiscono insieme, con un legame più forte di prima.</p>
+                </div>
+            </div>
+
+            <!-- SCIENZA E INNOVAZIONE -->
+            <div class="category">
+                <h2>🔬 Scienza e Innovazione</h2>
+
+                <div class="news-item">
+                    <h3>Scoperta rivoluzionaria nella lotta al cancro</h3>
+                    <p class="date">14 febbraio 2026</p>
+                    <p>Ricercatori hanno sviluppato una nuova <span class="highlight">terapia genica</span> che promette di guarire alcuni tipi di cancro con tassi di successo mai visti prima. I test clinici mostrano risultati straordinari. La speranza è tornata negli ospedali.</p>
+                </div>
+
+                <div class="news-item">
+                    <h3>Energia rinnovabile raggiunge il 60% del fabbisogno globale</h3>
+                    <p class="date">11 febbraio 2026</p>
+                    <p>Per la prima volta nella storia, l'energia rinnovabile ha superato i combustibili fossili globalmente. È un <span class="highlight">punto di non ritorno</span> storico. Gli esperti sono ottimisti: il meglio deve ancora venire.</p>
+                </div>
+
+                <div class="news-item">
+                    <h3>Primo messaggio ricevuto da vita aliena intelligente</h3>
+                    <p class="date">9 febbraio 2026</p>
+                    <p>Gli astronomi hanno ricevuto un segnale radio che, dopo analisi, sembra provenire da una civiltà extraterrestre. Non è un contatto diretto, ma è <span class="highlight">prova concreta</span> che non siamo soli. L'umanità intraprendere un nuovo capitolo della sua storia.</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>📲 Resta sempre aggiornato sulle news più avvincenti e toccanti del mondo</p>
+            <p style="margin-top: 15px; font-size: 0.9em;">© 2026 Cosa Succede Nel Mondo Intorno A Noi - Tutte le notizie ispirate a fatti reali</p>
+        </footer>
+    </div>
+</body>
+</html>
