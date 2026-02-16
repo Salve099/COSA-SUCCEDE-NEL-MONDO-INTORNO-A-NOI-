@@ -14,7 +14,7 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #FFD700;
             min-height: 100vh;
             padding: 20px;
             color: #333;
@@ -56,61 +56,212 @@
             padding: 30px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
             transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
         }
 
         .category:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
         }
 
         .category h2 {
             font-size: 1.8em;
-            margin-bottom: 20px;
-            padding-bottom: 10px;
-            border-bottom: 3px solid #667eea;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 4px solid #667eea;
             color: #667eea;
         }
 
         .news-item {
-            margin-bottom: 25px;
-            padding-bottom: 25px;
-            border-bottom: 1px solid #e0e0e0;
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #f0f0f0;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .news-item:hover {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.15) 0%, rgba(118, 75, 162, 0.15) 100%);
+            transform: scale(1.02);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.2);
         }
 
         .news-item:last-child {
             border-bottom: none;
             margin-bottom: 0;
-            padding-bottom: 0;
+            padding-bottom: 20px;
+        }
+
+        .news-image {
+            width: 100%;
+            height: 180px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4em;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
         }
 
         .news-item h3 {
-            font-size: 1.2em;
+            font-size: 1.3em;
             color: #222;
-            margin-bottom: 8px;
-            line-height: 1.4;
+            margin-bottom: 10px;
+            line-height: 1.5;
+            font-weight: 700;
+        }
+
+        .news-item h3:hover {
+            color: #764ba2;
         }
 
         .news-item .date {
             color: #999;
-            font-size: 0.85em;
-            margin-bottom: 8px;
-            font-weight: 500;
+            font-size: 0.9em;
+            margin-bottom: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+
+        .news-item .date::before {
+            content: "⏰";
+            margin-right: 5px;
         }
 
         .news-item p {
-            color: #555;
-            line-height: 1.6;
-            margin-bottom: 8px;
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 10px;
         }
 
         .news-item .highlight {
             color: #764ba2;
-            font-weight: 600;
+            font-weight: 700;
+            background: rgba(118, 75, 162, 0.15);
+            padding: 2px 6px;
+            border-radius: 4px;
         }
 
         .emoji {
             font-size: 1.3em;
             margin-right: 5px;
+        }
+
+        /* SEZIONE METEO INTERATTIVA */
+        .weather-section {
+            background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 50%, #FFA500 100%);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 50px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            color: white;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .weather-section h2 {
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .weather-input-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .weather-input-group label {
+            display: flex;
+            flex-direction: column;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .weather-input-group input,
+        .weather-input-group select {
+            margin-top: 8px;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1em;
+            background: rgba(255, 255, 255, 0.95);
+            color: #333;
+            transition: background 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .weather-input-group input:focus,
+        .weather-input-group select:focus {
+            outline: none;
+            background: white;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .weather-btn {
+            background: white;
+            color: #FF6B6B;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            font-weight: 700;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            align-self: flex-end;
+        }
+
+        .weather-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            background: #FFE5E5;
+        }
+
+        .weather-result {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            color: #333;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3em;
+            font-weight: 600;
+            text-align: center;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .weather-result.hidden {
+            display: none;
         }
 
         footer {
@@ -139,24 +290,71 @@
             <p>Le notizie più avvincenti, divertenti e toccanti del momento</p>
         </header>
 
+        <!-- SEZIONE METEO INTERATTIVA -->
+        <div class="weather-section">
+            <h2>🌤️ Scopri il Meteo Nel Mondo</h2>
+            <div class="weather-input-group">
+                <label>
+                    📍 Paese
+                    <select id="weatherCountry">
+                        <option value="">Seleziona un paese...</option>
+                        <option value="Italia">Italia</option>
+                        <option value="Spagna">Spagna</option>
+                        <option value="Francia">Francia</option>
+                        <option value="Germania">Germania</option>
+                        <option value="Regno Unito">Regno Unito</option>
+                        <option value="USA">USA</option>
+                        <option value="Giappone">Giappone</option>
+                        <option value="Messico">Messico</option>
+                        <option value="Brasile">Brasile</option>
+                        <option value="Australia">Australia</option>
+                        <option value="Egitto">Egitto</option>
+                        <option value="Cina">Cina</option>
+                        <option value="India">India</option>
+                        <option value="Russia">Russia</option>
+                        <option value="Canada">Canada</option>
+                    </select>
+                </label>
+
+                <label>
+                    🏙️ Città
+                    <input type="text" id="weatherCity" placeholder="Es. Roma, Milano, Londra...">
+                </label>
+
+                <label>
+                    📅 Data
+                    <input type="date" id="weatherDate">
+                </label>
+
+                <button class="weather-btn" onclick="searchWeather()">🔍 Cerca Meteo</button>
+            </div>
+
+            <div id="weatherResult" class="weather-result hidden">
+                Inserisci i dati per iniziare la ricerca
+            </div>
+        </div>
+
         <div class="categories">
             <!-- POLITICA -->
             <div class="category">
                 <h2>🏛️ Politica</h2>
 
                 <div class="news-item">
+                    <div class="news-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">🌍</div>
                     <h3>Accordo storico tra potenze europee per il clima</h3>
                     <p class="date">15 febbraio 2026</p>
                     <p>In un summit straordinario a Bruxelles, i leader europei hanno raggiunto un <span class="highlight">accordo rivoluzionario</span> impegnandosi a diventare neutrali dal punto di vista del carbonio entro il 2035. Un passo che potrebbe cambiare il corso della lotta ai cambiamenti climatici. Gli esperti non nascondono l'emozione: "È il momento di cui parlavamo da decenni".</p>
                 </div>
 
                 <div class="news-item">
+                    <div class="news-image" style="background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);">👩‍🏛️</div>
                     <h3>Donna eletta presidente di nazione per la prima volta</h3>
                     <p class="date">10 febbraio 2026</p>
                     <p>In una vittoria storica con il <span class="highlight">72% dei voti</span>, una leader carismatica è diventata la prima donna a guidare il proprio paese in questa carica. Il discorso della vittoria ha commosso milioni di persone: "Questo è un giorno per tutti, perché oggi i sogni non hanno limiti".</p>
                 </div>
 
                 <div class="news-item">
+                    <div class="news-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">💻</div>
                     <h3>Il giovane ministro della tecnologia cambia le regole dei social media</h3>
                     <p class="date">8 febbraio 2026</p>
                     <p>A soli 34 anni, proveniente dal settore tech, il nuovo ministro ha presentato riforme rivoluzionarie sulla <span class="highlight">privacy digitale</span>. Una mossa che sta dividendo il web: supportari esultano, mentre i giganti del tech protestano furiosamente.</p>
@@ -168,18 +366,21 @@
                 <h2>⚽ Sport</h2>
 
                 <div class="news-item">
+                    <div class="news-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">⚽</div>
                     <h3>Calcio: Squadra di provincia vince il campionato nazionale</h3>
                     <p class="date">14 febbraio 2026</p>
                     <p>Quello che sembrava impossibile è accaduto! Una squadra di una piccola città ha battuto i giganti con uno <span class="highlight">stratagemma tattico innovativo</span>. Il gol della vittoria, segnato nei minuti di recupero da un giocatore sconosciuto, ha scatenato lacrime di gioia negli impianti sportivi del piccolo comune. Una storia che farà storia!</p>
                 </div>
 
                 <div class="news-item">
+                    <div class="news-image" style="background: linear-gradient(135deg, #FFD89B 0%, #FF8E53 100%);">🥇</div>
                     <h3>Olimpiadi invernali: atleta disabile conquista 5 medaglie d'oro</h3>
                     <p class="date">12 febbraio 2026</p>
                     <p>Un'atleta che fu abbandonata dalla società e dalle sponsorizzazioni torna alle Olimpiadi con uno spirito <span class="highlight">indomabile</span>. Ha vinto 5 ori, superando i propri limiti fisici e spezzando ogni barriera psicologica. Il mondo dello sport non riesce a trattenere le lacrime.</p>
                 </div>
 
                 <div class="news-item">
+                    <div class="news-image" style="background: linear-gradient(135deg, #1FA2FF 0%, #12D8FA 100%);">🎾</div>
                     <h3>Tennis: Coppia mista vince il primo Grand Slam insieme</h3>
                     <p class="date">9 febbraio 2026</p>
                     <p>Dopo mesi di allenamento insieme, una coppia di tennisti ha vinto il <span class="highlight">doppio misto</span> di uno dei più importanti tornei del mondo. "Abbiamo capito che potevamo essere più forti insieme," ha detto uno di loro nel post-partita toccante.</p>
@@ -191,18 +392,21 @@
                 <h2>🎮 Videogiochi</h2>
 
                 <div class="news-item">
+                    <div class="news-image" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">👩‍💻</div>
                     <h3>Giovane dev crea un capolavoro dal suo garage</h3>
                     <p class="date">13 febbraio 2026</p>
                     <p>Una studentessa di 19 anni, lavorando di notte nel suo garage, ha creato un gioco indie che ha <span class="highlight">conquistato il mondo</span>. In una settimana, 10 milioni di download. Le major stanno cercando di assumerla, ma lei ha altri piani: "Voglio rimanere indipendente e cambiare il gaming dal basso".</p>
                 </div>
 
                 <div class="news-item">
+                    <div class="news-image" style="background: linear-gradient(135deg, #f5af19 0%, #f12711 100%);">🎖️</div>
                     <h3>Giocatore professionista usa i guadagni per aiutare la comunità</h3>
                     <p class="date">11 febbraio 2026</p>
                     <p>Un noto esports player ha donato <span class="highlight">100 mila euro</span> alle scuole del suo paese per creare programmi di gaming terapeutico. "I videogiochi mi hanno salvato la vita, ora voglio salvare quella di altri ragazzi in difficoltà".</p>
                 </div>
 
                 <div class="news-item">
+                    <div class="news-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">🤖</div>
                     <h3>IA rivoluziona il game design con creatività inaspettata</h3>
                     <p class="date">7 febbraio 2026</p>
                     <p>Sviluppatori hanno utilizzato l'IA per generare <span class="highlight">mondi infiniti e unici</span> in un nuovo gioco. Ogni giocatore sperimenta un'avventura completamente differente. "È come giocare con una realtà alternativa ogni volta".</p>
@@ -214,18 +418,21 @@
                 <h2>🎬 Cinema e Film</h2>
 
                 <div class="news-item">
+                    <div class="news-image" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">⭐</div>
                     <h3>Attrice non professionista vince la palma d'oro</h3>
                     <p class="date">14 febbraio 2026</p>
                     <p>In una decisione shock del festival più importante del mondo, una giovane donna scoperta per strada durante le riprese ha vinto il massimo premio. La sua <span class="highlight">interpretazione naturale e toccante</span> ha conquistato giurati e pubblico. Un vero Cenerentola del cinema!</p>
                 </div>
 
                 <div class="news-item">
+                    <div class="news-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">🏆</div>
                     <h3>Film sulla giustizia sociale vince gli OSCAR</h3>
                     <p class="date">10 febbraio 2026</p>
                     <p>Un capolavoro di regia su una storia vera di ingiustizia e riscatto ha trionfato nella notte più importante del cinema. Il regista, commosso, ha dedicato il premio <span class="highlight">a chi non ha voce</span>. La sala si è alzata per un'ovazione durata minuti.</p>
                 </div>
 
                 <div class="news-item">
+                    <div class="news-image" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">🌍</div>
                     <h3>Documentario sul cambiamento climatico commuove il mondo</h3>
                     <p class="date">6 febbraio 2026</p>
                     <p>Un documentario familiare segue una famiglia che affronta le conseguenze del riscaldamento globale. Le immagini sono crudi e diretti, ma il messaggio è uno di <span class="highlight">speranza e azione</span>. Il film sta ispirando movimenti ambientalisti in tutto il mondo.</p>
@@ -237,27 +444,111 @@
                 <h2>📰 Cronaca e Storie Toccanti</h2>
 
                 <div class="news-item">
+                    <div class="news-image" style="background: linear-gradient(135deg, #ff9a56 0%, #ff6a88 100%);">😊</div>
                     <h3>Bambino malato realizza il suo ultimo sogno grazie ai volontari</h3>
                     <p class="date">13 febbraio 2026</p>
                     <p>Una comunità intera si è mobilizzata per far incontrare un bambino di 9 anni con il suo idolo nello sport. Migliaia di persone hanno contribuito e <span class="highlight">l'incontro è accaduto</span>. Il sorriso del bambino ha toccato il cuore di milioni di persone online.</p>
                 </div>
 
                 <div class="news-item">
+                    <div class="news-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">🏠</div>
                     <h3>Anziano senzatetto ritrova la casa grazie ai social media</h3>
                     <p class="date">12 febbraio 2026</p>
                     <p>Una foto virale di un uomo di 87 anni che dormiva per strada ha scatenato un'ondata di generosità. Grazie ai donatori, ora vive in una casa sicura con i servizi di assistenza. "Non mi ricordo l'ultima volta che mi sentivo così al sicuro," ha detto con lacrime di gioia.</p>
                 </div>
 
                 <div class="news-item">
+                    <div class="news-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">💡</div>
                     <h3>Adolescente inventore crea dispositivo per aiutare non vedenti</h3>
                     <p class="date">8 febbraio 2026</p>
                     <p>Un ragazzo di 16 anni, seguendo la lezione di suo padre inventore, ha creato un dispositivo di <span class="highlight">navigazione intelligente</span> che aiuta le persone non vedenti. Aziende tecnologiche stanno già bussando alla sua porta. Una generazione di inventori con il cuore.</p>
                 </div>
 
                 <div class="news-item">
+                    <div class="news-image" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">🤝</div>
                     <h3>Comunità risorge dopo disastro naturale</h3>
                     <p class="date">5 febbraio 2026</p>
                     <p>Dopo un'inondazione devastante, una piccola comunità ha dimostrato una <span class="highlight">resilienza straordinaria</span>. I viziatini, gli stranieri, i ricchi e i poveri hanno lavorato insieme. Oggi ricostruiscono insieme, con un legame più forte di prima.</p>
+                </div>
+            </div>
+
+            <!-- GOSSIP E INTRATTENIMENTO -->
+            <div class="category">
+                <h2>💫 Gossip e Intrattenimento</h2>
+
+                <div class="news-item">
+                    <div class="news-image" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">💎</div>
+                    <h3>Due popstar annunciano la loro historia d'amore!</h3>
+                    <p class="date">15 febbraio 2026</p>
+                    <p>Le foto che i fan attendevano da mesi sono arrivate! Due tra le più grandi star della musica hanno <span class="highlight">ufficializzato la loro relazione</span> in uno scatto dolcissimo. Le reazioni dei fan sul web sono esplose: trending topic mondiale, con milioni di cuori e commenti entusiasti!</p>
+                </div>
+
+                <div class="news-item">
+                    <div class="news-image" style="background: linear-gradient(135deg, #ff9a56 0%, #ff6a88 100%);">🤗</div>
+                    <h3>Influencer fa pace con la sua rivale: il video commuove il web</h3>
+                    <p class="date">14 febbraio 2026</p>
+                    <p>Dopo due anni di dissing e scontri online, due influencer rivali si incontrano e si abbracciano in lacrime. Il loro video di riconciliazione ha raccolto <span class="highlight">50 milioni di visualizzazioni</span> in 24 ore. "Il vero amore è l'amicizia," scrivono nei commenti i fan commossi.</p>
+                </div>
+
+                <div class="news-item">
+                    <div class="news-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">🩶</div>
+                    <h3>Meme virale: la frase che tutti pronunciano</h3>
+                    <p class="date">12 febbraio 2026</p>
+                    <p>Una clip di 3 secondi di un attore noto è diventata il <span class="highlight">meme più condiviso della storia</span> dei social. In una settimana, 200 milioni di video lo reinterpretano. Persino i nonni lo usano nei messaggi di famiglia! La società è divertita all'idea di aver creato una lingua universale.</p>
+                </div>
+
+                <div class="news-item">
+                    <div class="news-image" style="background: linear-gradient(135deg, #FFB6C1 0%, #FFC0CB 100%);">💋</div>
+                    <h3>Beauty guru lancia la linea di cosmetici più attesa dell'anno</h3>
+                    <p class="date">11 febbraio 2026</p>
+                    <p>Una famosa make-up artist ha lanciato la sua collezione di cosmetici eco-sostenibili e i negozi sono andati in tilt! Il sito è crashato per l'eccesso di traffico e i prodotti sono <span class="highlight">sold out in poche ore</span>. "Non mi aspettavo tutto questo amore," ha scritto emozionata.</p>
+                </div>
+
+                <div class="news-item">
+                    <div class="news-image" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">🎤</div>
+                    <h3>Celebrity sorprende i fan con una performance improvvisata</h3>
+                    <p class="date">9 febbraio 2026</p>
+                    <p>Una star del pop è salita su un bus pubblico e ha cantato le sue migliori canzoni ai pendolari increduli. Il video amatoriale è diventato virale in poche ore, con commenti del tipo: <span class="highlight">"Questo è il mio giorno più bello"</span>. Pura magia social!</p>
+                </div>
+            </div>
+
+            <!-- METEO E FENOMENI NATURALI -->
+            <div class="category">
+                <h2>⛅ Meteo e Fenomeni Naturali</h2>
+
+                <div class="news-item">
+                    <div class="news-image" style="background: linear-gradient(135deg, #00d2fc 0%, #3a47d5 100%);">🌌</div>
+                    <h3>Aurora boreale visibile a latitudini mai raggiungibili prima</h3>
+                    <p class="date">14 febbraio 2026</p>
+                    <p>Un'eruzione solare straordinaria ha permesso all'Aurora Boreale di essere visibile fino all'Italia e alla Spagna. Milioni di persone sono uscite di notte e hanno assistito a uno <span class="highlight">spettacolo celestiale indimenticabile</span>. I social sono esplosi di foto mozzafiato. "Non dimenticherò mai questa notte," scrivono tutti.</p>
+                </div>
+
+                <div class="news-item">
+                    <div class="news-image" style="background: linear-gradient(135deg, #fff7e6 0%, #ffe5cc 100%);">❄️</div>
+                    <h3>Neve colorata avvista alle Alpi: il fenomeno che divide gli esperti</h3>
+                    <p class="date">12 febbraio 2026</p>
+                    <p>Uno spettacolo raro di neve colorata (rosa e rossa) è apparso sulle vette alpine. La causa? Alghe microscopiche rare che si moltiplicano a causa del cambiamento climatico. I ricercatori rimangono senza parole. Si tratta <span class="highlight">di un avvertimento dal pianeta</span>.</p>
+                </div>
+
+                <div class="news-item">
+                    <div class="news-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">⚡</div>
+                    <h3>Tempesta magnetica eccezionale illumina il cielo notturno</h3>
+                    <p class="date">10 febbraio 2026</p>
+                    <p>La più potente tempesta magnetica degli ultimi 20 anni ha creato uno spettacolo di colori incredibili nel cielo di mezza notte. Persone in tutto il mondo sono rimaste sveglie per ammirare <span class="highlight">questo fenomeno raro e meraviglioso</span>. "Era come essere su un altro pianeta," racconta una testimone.</p>
+                </div>
+
+                <div class="news-item">
+                    <div class="news-image" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">🌸</div>
+                    <h3>La primavera arriva 2 mesi prima: gli scienziati sono allarmati</h3>
+                    <p class="date">8 febbraio 2026</p>
+                    <p>I fiori stanno sbocciando 60 giorni prima del normale. Mentre è bello da vedere, gli esperti avvertono che questo squilibrio climatico potrebbe <span class="highlight">disastro ecologico</span>. Gli insetti impollinatori non saranno pronti e le piante soffrieranno.</p>
+                </div>
+
+                <div class="news-item">
+                    <div class="news-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">🌊</div>
+                    <h3>Record di pioggia: città sfugge all'alluvione per un soffio</h3>
+                    <p class="date">6 febbraio 2026</p>
+                    <p>Una città ha ricevuto <span class="highlight">più pioggia in 48 ore che in un intero anno</span>, ma grazie a un nuovo sistema di drenaggio intelligente, l'alluvione è stata evitata. Un trionfo dell'ingegneria moderna che salva migliaia di vite.</p>
                 </div>
             </div>
 
@@ -266,18 +557,21 @@
                 <h2>🔬 Scienza e Innovazione</h2>
 
                 <div class="news-item">
+                    <div class="news-image" style="background: linear-gradient(135deg, #FF6B9D 0%, #FEC8D8 100%);">💊</div>
                     <h3>Scoperta rivoluzionaria nella lotta al cancro</h3>
                     <p class="date">14 febbraio 2026</p>
                     <p>Ricercatori hanno sviluppato una nuova <span class="highlight">terapia genica</span> che promette di guarire alcuni tipi di cancro con tassi di successo mai visti prima. I test clinici mostrano risultati straordinari. La speranza è tornata negli ospedali.</p>
                 </div>
 
                 <div class="news-item">
+                    <div class="news-image" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">⚡</div>
                     <h3>Energia rinnovabile raggiunge il 60% del fabbisogno globale</h3>
                     <p class="date">11 febbraio 2026</p>
                     <p>Per la prima volta nella storia, l'energia rinnovabile ha superato i combustibili fossili globalmente. È un <span class="highlight">punto di non ritorno</span> storico. Gli esperti sono ottimisti: il meglio deve ancora venire.</p>
                 </div>
 
                 <div class="news-item">
+                    <div class="news-image" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">👽</div>
                     <h3>Primo messaggio ricevuto da vita aliena intelligente</h3>
                     <p class="date">9 febbraio 2026</p>
                     <p>Gli astronomi hanno ricevuto un segnale radio che, dopo analisi, sembra provenire da una civiltà extraterrestre. Non è un contatto diretto, ma è <span class="highlight">prova concreta</span> che non siamo soli. L'umanità intraprendere un nuovo capitolo della sua storia.</p>
@@ -290,5 +584,79 @@
             <p style="margin-top: 15px; font-size: 0.9em;">© 2026 Cosa Succede Nel Mondo Intorno A Noi - Tutte le notizie ispirate a fatti reali</p>
         </footer>
     </div>
+
+    <script>
+        // Imposta la data odierna di default
+        document.getElementById('weatherDate').valueAsDate = new Date();
+
+        // Dati meteo simulati per diverse città del mondo
+        const weatherData = {
+            'Roma, Italia': { temp: 15, condition: '☀️ Soleggiato', humidity: 60, wind: '10 km/h' },
+            'Milano, Italia': { temp: 12, condition: '🌤️ Parzialmente nuvoloso', humidity: 65, wind: '8 km/h' },
+            'Londra, Regno Unito': { temp: 10, condition: '🌧️ Pioggia leggera', humidity: 75, wind: '15 km/h' },
+            'Parigi, Francia': { temp: 13, condition: '⛅ Nuvoloso', humidity: 70, wind: '12 km/h' },
+            'Berlino, Germania': { temp: 11, condition: '🌤️ Parzialmente nuvoloso', humidity: 68, wind: '9 km/h' },
+            'Madrid, Spagna': { temp: 18, condition: '☀️ Soleggiato', humidity: 55, wind: '7 km/h' },
+            'New York, USA': { temp: 5, condition: '❄️ Freddo e sereno', humidity: 45, wind: '20 km/h' },
+            'Los Angeles, USA': { temp: 22, condition: '☀️ Soleggiato e caldo', humidity: 50, wind: '6 km/h' },
+            'Tokyo, Giappone': { temp: 10, condition: '🌤️ Parzialmente nuvoloso', humidity: 62, wind: '11 km/h' },
+            'Sydney, Australia': { temp: 25, condition: '☀️ Soleggiato e caldo', humidity: 58, wind: '8 km/h' },
+            'Città del Messico, Messico': { temp: 20, condition: '☀️ Soleggiato', humidity: 60, wind: '9 km/h' },
+            'Rio de Janeiro, Brasile': { temp: 28, condition: '☀️ Molto caldo e soleggiato', humidity: 72, wind: '5 km/h' },
+            'Il Cairo, Egitto': { temp: 32, condition: '☀️ Molto caldo', humidity: 30, wind: '12 km/h' },
+            'Pechino, Cina': { temp: 8, condition: '⛅ Nuvoloso', humidity: 55, wind: '13 km/h' },
+            'Mumbai, India': { temp: 27, condition: '🌤️ Caldo e umido', humidity: 80, wind: '10 km/h' }
+        };
+
+        function searchWeather() {
+            const country = document.getElementById('weatherCountry').value;
+            const city = document.getElementById('weatherCity').value;
+            const date = document.getElementById('weatherDate').value;
+            const resultDiv = document.getElementById('weatherResult');
+
+            if (!country || !city) {
+                resultDiv.innerHTML = '⚠️ Per favore seleziona un paese e inserisci una città!';
+                resultDiv.classList.remove('hidden');
+                return;
+            }
+
+            const cityKey = city + ', ' + country;
+            const formattedDate = new Date(date).toLocaleDateString('it-IT', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+
+            // Simula il recupero dei dati meteo
+            if (weatherData[cityKey]) {
+                const weather = weatherData[cityKey];
+                resultDiv.innerHTML = `
+                    <div style="color: #333;">
+                        <p style="font-size: 1.5em; margin-bottom: 15px;"><strong>📍 ${cityKey}</strong></p>
+                        <p style="font-size: 1.2em; margin-bottom: 10px;"><strong>📅 ${formattedDate}</strong></p>
+                        <p style="font-size: 2em; margin-bottom: 10px;">${weather.condition}</p>
+                        <p style="font-size: 1.3em; color: #FF6B6B;"><strong>🌡️ ${weather.temp}°C</strong></p>
+                        <p style="font-size: 1em;">💧 Umidità: ${weather.humidity}% | 💨 Vento: ${weather.wind}</p>
+                    </div>
+                `;
+            } else {
+                resultDiv.innerHTML = `
+                    <div style="color: #333;">
+                        <p style="font-size: 1.5em; margin-bottom: 10px;"><strong>📍 ${cityKey}</strong></p>
+                        <p style="font-size: 1.2em; margin-bottom: 10px;">📅 ${formattedDate}</p>
+                        <p style="font-size: 1.3em; color: #FF6B6B;">🌤️ Meteo variabile con temperature intorno ai 15-20°C</p>
+                        <p style="font-size: 1em; color: #999;">💡 Dati simulati - Consigliato controllare fonti meteorologiche ufficiali</p>
+                    </div>
+                `;
+            }
+            resultDiv.classList.remove('hidden');
+        }
+
+        // Permette di cercare premendo Invio
+        document.getElementById('weatherCity').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') searchWeather();
+        });
+    </script>
 </body>
 </html>
